@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Un regalo para ti</title>
+    <style>
+        :root {
+            --azul-950: #030b1a;
+            --azul-900: #06152e;
+            --azul-800: #0a2447;
+            --azul-700: #0f3a6b;
+            --azul-600: #155a9e;
+            --azul-500: #1f7ac9;
+            --azul-400: #4da3e8;
+            --azul-300: #8cc7f5;
+            --azul-200: #b9ddfb;
+            --texto: #eaf4ff;
+            --texto-suave: #a9c3df;
+            --exito: #7ee2b8;
+            --error: #ff9e9e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--texto);
+            background:
+                radial-gradient(circle at 18% 0%, rgba(31, 122, 201, .24), transparent 34%),
+                radial-gradient(circle at 88% 10%, rgba(77, 163, 232, .12), transparent 30%),
+                linear-gradient(160deg, var(--azul-700) 0%, var(--azul-800) 34%, var(--azul-900) 70%, var(--azul-950) 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .gifts {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .gift-float {
+            position: absolute;
+            top: -12vh;
+            opacity: .24;
+            filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .3));
+            animation: caer-regalo linear infinite;
+            will-change: transform;
+        }
+
+        @keyframes caer-regalo {
+            from {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(120vh) rotate(300deg);
+            }
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            width: min(880px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 42px 0 80px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 38px;
+        }
+
+        .back {
+            color: var(--azul-200);
+            text-decoration: none;
+            font-size: .86rem;
+            font-weight: 700;
+        }
+
+        .back:hover {
+            color: #fff;
+        }
+
+        .badge {
+            padding: 6px 11px;
+            color: var(--azul-300);
+            background: rgba(10, 36, 71, .55);
+            border: 1px solid rgba(140, 199, 245, .22);
+            border-radius: 999px;
+            font-size: .7rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            max-width: 700px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--azul-300);
+            font-size: .76rem;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(2.1rem, 7vw, 4rem);
+            line-height: 1.02;
+            letter-spacing: -.05em;
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--texto-suave);
+            line-height: 1.7;
+        }
+
+        .hint-box {
+            margin: 20px 0 28px;
+            padding: 16px 18px;
+            border: 1px dashed rgba(140, 199, 245, .28);
+            border-radius: 14px;
+            background: rgba(3, 11, 26, .34);
+            color: var(--azul-200);
+            font-size: .88rem;
+            line-height: 1.6;
+        }
+
+        .hint-box strong {
+            color: var(--azul-300);
+        }
+
+        .message-panel {
+            margin-bottom: 28px;
+            padding: 24px;
+            border: 1px solid rgba(140, 199, 245, .2);
+            border-radius: 18px;
+            background: rgba(10, 36, 71, .66);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, .24);
+            backdrop-filter: blur(10px);
+        }
+
+        .message-title {
+            margin: 0 0 16px;
+            color: var(--azul-200);
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .cipher-text {
+            max-height: 340px;
+            margin: 0;
+            overflow-y: auto;
+            padding-right: 10px;
+            color: #8fb6d9;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: .86rem;
+            line-height: 1.75;
+            white-space: pre-wrap;
+        }
+
+        .cipher-text::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .cipher-text::-webkit-scrollbar-thumb {
+            background: rgba(140, 199, 245, .25);
+            border-radius: 999px;
+        }
+
+        .progress-box {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding: 19px 21px;
+            border: 1px solid rgba(140, 199, 245, .17);
+            border-radius: 16px;
+            background: rgba(10, 36, 71, .5);
+        }
+
+        .progress-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .progress-label {
+            color: var(--texto-suave);
+            font-size: .85rem;
+        }
+
+        .progress-count {
+            color: var(--azul-200);
+            font-size: .85rem;
+            font-weight: 800;
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: rgba(140, 199, 245, .15);
+            border: 1px solid rgba(140, 199, 245, .22);
+            transition: background .3s ease, box-shadow .3s ease, transform .3s ease;
+        }
+
+        .dot.filled {
+            background: var(--azul-300);
+            border-color: var(--azul-300);
+            box-shadow: 0 0 10px rgba(140, 199, 245, .5);
+            transform: scale(1.08);
+        }
+
+        .answers {
+            display: grid;
+            gap: 14px;
+        }
+
+        .answer-card {
+            padding: 20px;
+            border: 1px solid rgba(140, 199, 245, .17);
+            border-radius: 16px;
+            background: linear-gradient(150deg, rgba(15, 58, 107, .7), rgba(6, 21, 46, .84));
+            transition: border-color .3s ease, opacity .3s ease;
+        }
+
+        .answer-card.active {
+            border-color: rgba(77, 163, 232, .45);
+        }
+
+        .answer-card.locked {
+            opacity: .48;
+            pointer-events: none;
+            filter: saturate(.6);
+        }
+
+        .answer-card.solved {
+            border-color: rgba(126, 226, 184, .36);
+            background: linear-gradient(150deg, rgba(10, 60, 57, .55), rgba(6, 21, 46, .86));
+        }
+
+        .answer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 13px;
+        }
+
+        .answer-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            font-size: .92rem;
+            font-weight: 750;
+        }
+
+        .answer-num {
+            display: grid;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            border: 1px solid rgba(140, 199, 245, .25);
+            border-radius: 50%;
+            color: var(--azul-300);
+            font-size: .66rem;
+            font-weight: 800;
+        }
+
+        .status {
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(3, 11, 26, .42);
+            color: #7fa6c9;
+            font-size: .64rem;
+            font-weight: 800;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+        }
+
+        .active .status {
+            color: var(--azul-300);
+        }
+
+        .solved .status {
+            color: var(--exito);
+            background: rgba(126, 226, 184, .1);
+        }
+
+        .answer-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .answer-card input {
+            min-width: 0;
+            flex: 1;
+            padding: 12px 13px;
+            border: 1px solid rgba(140, 199, 245, .3);
+            border-radius: 10px;
+            outline: none;
+            background: rgba(3, 11, 26, .55);
+            color: #fff;
+            font: inherit;
+            font-size: .93rem;
+            text-transform: uppercase;
+        }
+
+        .answer-card input::placeholder {
+            color: #6f92b2;
+            text-transform: none;
+        }
+
+        .answer-card input:focus {
+            border-color: var(--azul-400);
+            box-shadow: 0 0 0 3px rgba(77, 163, 232, .18);
+        }
+
+        .answer-card button {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--azul-500), var(--azul-400));
+            color: #fff;
+            font: inherit;
+            font-size: .84rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform .2s ease, filter .2s ease;
+        }
+
+        .answer-card button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+        }
+
+        .answer-card.solved input,
+        .answer-card.solved button {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            min-height: 1.2em;
+            margin: 8px 0 0;
+            color: var(--error);
+            font-size: .78rem;
+        }
+
+        .solved .feedback {
+            color: var(--exito);
+        }
+
+        .shake {
+            animation: shake .35s ease;
+            border-color: var(--error) !important;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-7px);
+            }
+
+            40% {
+                transform: translateX(7px);
+            }
+
+            60% {
+                transform: translateX(-4px);
+            }
+
+            80% {
+                transform: translateX(4px);
+            }
+        }
+
+        .final {
+            margin-top: 24px;
+            padding: 30px 24px;
+            border: 1px solid rgba(126, 226, 184, .3);
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 0%, rgba(77, 163, 232, .18), transparent 48%), rgba(6, 21, 46, .85);
+            text-align: center;
+            animation: aparecer .5s ease both;
+        }
+
+        .final[hidden] {
+            display: none;
+        }
+
+        .final h2 {
+            margin: 0 0 10px;
+            font-size: clamp(1.7rem, 5vw, 2.4rem);
+        }
+
+        .final p {
+            margin: 0 auto 20px;
+            max-width: 540px;
+            color: var(--texto-suave);
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 17px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--azul-500), var(--azul-400));
+            color: #fff;
+            text-decoration: none;
+            font-size: .88rem;
+            font-weight: 800;
+        }
+
+        .confetti-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 9px;
+            height: 14px;
+            border-radius: 2px;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: .9;
+            }
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .page {
+                padding-top: 28px;
+            }
+
+            .answer-row {
+                flex-direction: column;
+            }
+
+            .answer-card button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .gift-float,
+            .confetti,
+            .final {
+                animation: none;
+            }
+
+            .gift-float {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="gifts" class="gifts" aria-hidden="true"></div>
+
+    <main class="page">
+        <div class="topbar">
+            <a class="back" href="puzzles.html">← Volver a los acertijos</a>
+            <span class="badge">Cifrados</span>
+        </div>
+        <header class="hero">
+            <p class="eyebrow">Mensaje 1</p>
+            <p>
+                ¿Quieres jugar un juego? Siempre quise decir eso.
+
+                Tenemos tus regalos secuestrados (en realidad no). Si quieres recuperarlos, tendrás que descifrar el
+                mensaje que sigue. Pero antes, recuerda las palabras que ya conoces, esos códigos que ya usaste. A veces
+                no basta con leerlos por separado: si los pones uno encima de otro, alineados por su primera letra, la
+                columna que se forma dice más de lo que parece. No busques una palabra nueva; busca la que ya está en la
+                primera letra de todas.
+            </p>
+        </header>
+
+
+
+        <div class="hint-box">
+            <strong>Pista:</strong> recuerda tu apodo favorito, este te ayudara a descifrar el mensaje. <br>
+        </div>
+
+        <section class="message-panel" aria-label="Mensaje cifrado">
+            <h2 class="message-title">Mensaje cifrado:</h2>
+            <pre
+                class="cipher-text">Usya, cvvnpifa:
+Rwge giktb cn efxl cvjeaqs l ln teiziea eifphiftn cn ln xveaif. Dr iftr qrnfewe uef dr sotrrrr 5 eifphiftnw caee poawrghme thw eeteyof.
+E iepif rrgheehb ey 20 hr srtgirqorr, iy dxe dur zvmbw YOGV wuaxbs cse pemzeee iem. Ife qon fhi teamnl. ¿Dyt dxe ao rw teamnl pynnqs ze ye cafs poaxvgb? Gbmb ifof 3 gbnpmrrgsf a ysf qhi suvqbs wyatbw, hnn rbcui pozs aiakhnn ia cnhn uas.
+Nmb gndn qxnvqn cbwn qhi uats poaxvgb, xbdb iy tvizpb uhe cefo n xh lnhb, lbw qknw dur iftbc firqcrr gbngmto, l iy 25 qhi iiimzof rhefxeo cvvmrv siahr jhrgof.
+Uhimc caeimcnr cayeornw nl ndnr, cieo gvrs eifphiftnw la gi ue qeqo. Qifcvjea peqa hrn y bfgga gndn vrgnpb; sv rb, nb theqif snpgae ey svkhirrge pmsrnhb.
+Ln ghaexn y ye duvrga gi coaheya e ceawnr, cseqhi hnnw bprvncvsaef lns qi eenpvznv. Fuze yaf jrcuef drp qkn uhe asf cbrbcvqbs —qon, mrw l abs— l auo girrrs ye plnzr qhi sayxn. Prvb sv uhirvrs feoee iy xyxvmb epeexvjb, hrbrvls psatnv ya ceyaovn qhi zyf vrpvxb, svr poaxnr ysf cbrrcgseef.</pre>
+        </section>
+
+        <section class="progress-box" aria-label="Progreso de los regalos">
+            <div class="progress-row">
+                <span class="progress-label">Regalos de este cifrado</span>
+                <span class="progress-count" id="solved-count">0 / 5</span>
+            </div>
+            <div id="dots" class="dots" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span><span
+                    class="dot"></span><span class="dot"></span>
+            </div>
+        </section>
+
+        <section class="answers" aria-label="Las 5 respuestas">
+            <form class="answer-card" data-index="0" data-answer="PRINCESA">
+                <div class="answer-head">
+                    <h3 class="answer-title"><span class="answer-num">1</span> El primer apodo que utilizo en el texto:
+                    </h3>
+                    <span class="status">Pendiente</span>
+                </div>
+                <div class="answer-row">
+                    <input id="answer-1" type="text" autocomplete="off" placeholder="Escribe tu respuesta aquí"
+                        required>
+                    <button type="submit">Comprobar</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </form>
+
+            <form class="answer-card" data-index="1" data-answer="20/09/2026">
+                <div class="answer-head">
+                    <h3 class="answer-title"><span class="answer-num">2</span> ¿Qué fecha vimos tu saga favorita por
+                        primera vez?</h3>
+                    <span class="status">Pendiente</span>
+                </div>
+                <div class="answer-row">
+                    <input id="answer-2" type="text" autocomplete="off" placeholder="Escribe tu respuesta aquí"
+                        required>
+                    <button type="submit">Comprobar</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </form>
+
+            <form class="answer-card" data-index="2" data-answer="5325">
+                <div class="answer-head">
+                    <h3 class="answer-title"><span class="answer-num">3</span> Los 4 números que aparecen en el texto:
+                    </h3>
+                    <span class="status">Pendiente</span>
+                </div>
+                <div class="answer-row">
+                    <input id="answer-3" type="text" autocomplete="off" placeholder="Escribe tu respuesta aquí"
+                        required>
+                    <button type="submit">Comprobar</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </form>
+
+            <form class="answer-card" data-index="3" data-answer="22">
+                <div class="answer-head">
+                    <h3 class="answer-title"><span class="answer-num">4</span> Resultado:</h3>
+                    <span class="status">Pendiente</span>
+                </div>
+                <div class="answer-row">
+                    <input id="answer-4" type="text" autocomplete="off" placeholder="Escribe tu respuesta aquí"
+                        required>
+                    <button type="submit">Comprobar</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </form>
+
+            <form class="answer-card" data-index="4" data-answer="DIA">
+                <div class="answer-head">
+                    <h3 class="answer-title"><span class="answer-num">5</span>Palabra que más repito:</h3>
+                    <span class="status">Pendiente</span>
+                </div>
+                <div class="answer-row">
+                    <input id="answer-5" type="text" autocomplete="off" placeholder="Escribe tu respuesta aquí"
+                        required>
+                    <button type="submit">Comprobar</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section id="final" class="final" hidden aria-live="polite">
+            <h2>¡Has conseguido todos los regalos!</h2>
+            <p>¡Felicidades! Has descifrado todos los acertijos y recuperado tus regalos. Ahora, disfruta de tus regalos
+                y sigue jugando para obtenerlos todos</p>
+            <a class="btn" href="puzzles.html">Volver a los acertijos</a>
+        </section>
+    </main>
+
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+    <script>
+        const TOTAL = 5;
+        const CLAVE_PROGRESO = "cifrado1Regalos";
+
+        const cards = [...document.querySelectorAll(".answer-card")];
+        const dots = [...document.querySelectorAll(".dot")];
+        const progressCount = document.getElementById("solved-count");
+        const final = document.getElementById("final");
+        const confettiLayer = document.getElementById("confetti-layer");
+
+        let resueltas = 0;
+
+        const formateo = (texto) =>
+            texto
+                .trim()
+                .toUpperCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/\s+/g, " ");
+
+        function leerProgreso() {
+            const progreso = parseInt(localStorage.getItem(CLAVE_PROGRESO) || "0", 10);
+            if (isNaN(progreso)) return 0;
+            return Math.min(Math.max(progreso, 0), TOTAL);
+        }
+
+        function guardarProgreso() {
+            localStorage.setItem(CLAVE_PROGRESO, String(resueltas));
+        }
+
+        function actualizarInterfaz() {
+            dots.forEach((dot, index) => {
+                dot.classList.toggle("filled", index < resueltas);
+            });
+
+            progressCount.textContent = resueltas + " / " + TOTAL;
+
+            cards.forEach((card, index) => {
+                const input = card.querySelector("input");
+                const button = card.querySelector("button");
+                const status = card.querySelector(".status");
+
+                card.classList.remove("active", "locked", "solved");
+
+                if (index < resueltas) {
+                    card.classList.add("solved");
+                    status.textContent = "Resuelta";
+                    input.disabled = true;
+                    button.disabled = true;
+                    card.querySelector(".feedback").textContent =
+                        "¡Correcto! Has obtenido un regalo.";
+                } else if (index === resueltas) {
+                    card.classList.add("active");
+                    status.textContent = "Pendiente";
+                    input.disabled = false;
+                    button.disabled = false;
+                } else {
+                    card.classList.add("locked");
+                    status.textContent = "Bloqueada";
+                    input.disabled = true;
+                    button.disabled = true;
+                }
+            });
+
+            if (resueltas === TOTAL) {
+                final.hidden = false;
+            }
+        }
+
+        function lanzarConfetti() {
+            const colores = [
+                "#8cc7f5",
+                "#4da3e8",
+                "#1f7ac9",
+                "#b9ddfb",
+                "#7ee2b8",
+                "#ffffff"
+            ];
+
+            for (let i = 0; i < 45; i++) {
+                const pieza = document.createElement("span");
+                pieza.className = "confetti";
+                pieza.style.left = Math.random() * 100 + "%";
+                pieza.style.top = Math.random() * -20 + "%";
+                pieza.style.background =
+                    colores[Math.floor(Math.random() * colores.length)];
+                pieza.style.animationDelay = Math.random() * 0.35 + "s";
+                pieza.style.animationDuration = Math.random() * 1.5 + 1.7 + "s";
+                pieza.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+                confettiLayer.appendChild(pieza);
+            }
+
+            setTimeout(() => {
+                confettiLayer.innerHTML = "";
+            }, 3200);
+        }
+
+        cards.forEach((card) => {
+            card.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                if (card.classList.contains("locked")) return;
+                if (card.classList.contains("solved")) return;
+
+                const input = card.querySelector("input");
+                const feedback = card.querySelector(".feedback");
+
+                const respuestaUsuario = formateo(input.value);
+                const respuestaCorrecta = formateo(card.dataset.answer);
+
+                if (respuestaUsuario === respuestaCorrecta) {
+                    resueltas++;
+                    guardarProgreso();
+                    actualizarInterfaz();
+                    lanzarConfetti();
+
+                    if (resueltas === TOTAL) {
+                        setTimeout(() => {
+                            final.scrollIntoView({ behavior: "smooth", block: "center" });
+                        }, 450);
+                    }
+                } else {
+                    feedback.textContent = "Todavía no es correcto. Inténtalo de nuevo.";
+                    input.classList.remove("shake");
+                    void input.offsetWidth;
+                    input.classList.add("shake");
+
+                    setTimeout(() => {
+                        input.classList.remove("shake");
+                    }, 350);
+
+                    input.select();
+                }
+            });
+        });
+
+        function crearRegalos() {
+            const contenedor = document.getElementById("gifts");
+            const iconos = ["🎁", "🎀", "🎁", "✨"];
+
+            for (let i = 0; i < 16; i++) {
+                const regalo = document.createElement("span");
+                regalo.className = "gift-float";
+                regalo.textContent = iconos[Math.floor(Math.random() * iconos.length)];
+                regalo.style.left = Math.random() * 100 + "%";
+                regalo.style.fontSize = Math.random() * 16 + 18 + "px";
+                regalo.style.animationDelay = Math.random() * 14 + "s";
+                regalo.style.animationDuration = Math.random() * 10 + 14 + "s";
+                regalo.style.opacity = Math.random() * 0.18 + 0.14;
+                contenedor.appendChild(regalo);
+            }
+        }
+
+        resueltas = leerProgreso();
+        crearRegalos();
+        actualizarInterfaz();
+
+        if (resueltas < TOTAL) {
+            setTimeout(() => {
+                cards[resueltas].querySelector("input").focus();
+            }, 250);
+        }
+    </script>
+</body>
+
+</html>

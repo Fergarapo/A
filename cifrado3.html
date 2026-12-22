@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Un regalo para ti</title>
+    <style>
+    :root {
+      --azul-950: #030b1a;
+      --azul-900: #06152e;
+      --azul-800: #0a2447;
+      --azul-700: #0f3a6b;
+      --azul-600: #155a9e;
+      --azul-500: #1f7ac9;
+      --azul-400: #4da3e8;
+      --azul-300: #8cc7f5;
+      --azul-200: #b9ddfb;
+      --texto: #eaf4ff;
+      --texto-suave: #a9c3df;
+      --exito: #7ee2b8;
+      --error: #ff9e9e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(31, 122, 201, .24), transparent 34%),
+        radial-gradient(circle at 88% 10%, rgba(77, 163, 232, .12), transparent 30%),
+        linear-gradient(160deg, var(--azul-700) 0%, var(--azul-800) 34%, var(--azul-900) 70%, var(--azul-950) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .gifts {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .gift-float {
+      position: absolute;
+      top: -12vh;
+      opacity: .24;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .3));
+      animation: caer-regalo linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes caer-regalo {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(120vh) rotate(300deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(880px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 42px 0 80px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 38px;
+    }
+
+    .back {
+      color: var(--azul-200);
+      text-decoration: none;
+      font-size: .86rem;
+      font-weight: 700;
+    }
+
+    .back:hover { color: #fff; }
+
+    .badge {
+      padding: 6px 11px;
+      color: var(--azul-300);
+      background: rgba(10, 36, 71, .55);
+      border: 1px solid rgba(140, 199, 245, .22);
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero { max-width: 700px; margin-bottom: 28px; }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--azul-300);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.1rem, 7vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -.05em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--texto-suave);
+      line-height: 1.7;
+    }
+
+    .hint-box {
+      margin: 20px 0 28px;
+      padding: 16px 18px;
+      border: 1px dashed rgba(140, 199, 245, .28);
+      border-radius: 14px;
+      background: rgba(3, 11, 26, .34);
+      color: var(--azul-200);
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+
+    .hint-box strong { color: var(--azul-300); }
+
+    .message-panel {
+      margin-bottom: 28px;
+      padding: 24px;
+      border: 1px solid rgba(140, 199, 245, .2);
+      border-radius: 18px;
+      background: rgba(10, 36, 71, .66);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, .24);
+      backdrop-filter: blur(10px);
+    }
+
+    .message-title {
+      margin: 0 0 16px;
+      color: var(--azul-200);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .cipher-text {
+      max-height: 340px;
+      margin: 0;
+      overflow-y: auto;
+      padding-right: 10px;
+      color: #8fb6d9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .86rem;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    .cipher-text::-webkit-scrollbar { width: 8px; }
+    .cipher-text::-webkit-scrollbar-thumb {
+      background: rgba(140, 199, 245, .25);
+      border-radius: 999px;
+    }
+
+    .progress-box {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 30px;
+      padding: 19px 21px;
+      border: 1px solid rgba(140, 199, 245, .17);
+      border-radius: 16px;
+      background: rgba(10, 36, 71, .5);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .progress-label { color: var(--texto-suave); font-size: .85rem; }
+    .progress-count { color: var(--azul-200); font-size: .85rem; font-weight: 800; }
+
+    .dots { display: flex; gap: 8px; }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: rgba(140, 199, 245, .15);
+      border: 1px solid rgba(140, 199, 245, .22);
+      transition: background .3s ease, box-shadow .3s ease, transform .3s ease;
+    }
+
+    .dot.filled {
+      background: var(--azul-300);
+      border-color: var(--azul-300);
+      box-shadow: 0 0 10px rgba(140, 199, 245, .5);
+      transform: scale(1.08);
+    }
+
+    .answers { display: grid; gap: 14px; }
+
+    .answer-card {
+      padding: 20px;
+      border: 1px solid rgba(140, 199, 245, .17);
+      border-radius: 16px;
+      background: linear-gradient(150deg, rgba(15, 58, 107, .7), rgba(6, 21, 46, .84));
+      transition: border-color .3s ease, opacity .3s ease;
+    }
+
+    .answer-card.active { border-color: rgba(77, 163, 232, .45); }
+
+    .answer-card.locked {
+      opacity: .48;
+      pointer-events: none;
+      filter: saturate(.6);
+    }
+
+    .answer-card.solved {
+      border-color: rgba(126, 226, 184, .36);
+      background: linear-gradient(150deg, rgba(10, 60, 57, .55), rgba(6, 21, 46, .86));
+    }
+
+    .answer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 13px;
+    }
+
+    .answer-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: .92rem;
+      font-weight: 750;
+    }
+
+    .answer-num {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(140, 199, 245, .25);
+      border-radius: 50%;
+      color: var(--azul-300);
+      font-size: .66rem;
+      font-weight: 800;
+    }
+
+    .status {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(3, 11, 26, .42);
+      color: #7fa6c9;
+      font-size: .64rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .active .status { color: var(--azul-300); }
+    .solved .status { color: var(--exito); background: rgba(126, 226, 184, .1); }
+
+    .answer-row { display: flex; gap: 8px; }
+
+    .answer-card input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px 13px;
+      border: 1px solid rgba(140, 199, 245, .3);
+      border-radius: 10px;
+      outline: none;
+      background: rgba(3, 11, 26, .55);
+      color: #fff;
+      font: inherit;
+      font-size: .93rem;
+      text-transform: uppercase;
+    }
+
+    .answer-card input::placeholder { color: #6f92b2; text-transform: none; }
+
+    .answer-card input:focus {
+      border-color: var(--azul-400);
+      box-shadow: 0 0 0 3px rgba(77, 163, 232, .18);
+    }
+
+    .answer-card button {
+      padding: 12px 15px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--azul-500), var(--azul-400));
+      color: #fff;
+      font: inherit;
+      font-size: .84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .answer-card button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    .answer-card.solved input,
+    .answer-card.solved button { opacity: .55; cursor: not-allowed; }
+
+    .feedback {
+      min-height: 1.2em;
+      margin: 8px 0 0;
+      color: var(--error);
+      font-size: .78rem;
+    }
+
+    .solved .feedback { color: var(--exito); }
+
+    .shake {
+      animation: shake .35s ease;
+      border-color: var(--error) !important;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .final {
+      margin-top: 24px;
+      padding: 30px 24px;
+      border: 1px solid rgba(126, 226, 184, .3);
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 0%, rgba(77, 163, 232, .18), transparent 48%), rgba(6, 21, 46, .85);
+      text-align: center;
+      animation: aparecer .5s ease both;
+    }
+
+    .final[hidden] { display: none; }
+    .final h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+    .final p { margin: 0 auto 20px; max-width: 540px; color: var(--texto-suave); line-height: 1.6; }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 17px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--azul-500), var(--azul-400));
+      color: #fff;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 800;
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      animation: caer linear forwards;
+    }
+
+    @keyframes caer {
+      to { transform: translateY(110vh) rotate(720deg); opacity: .9; }
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 560px) {
+      .page { padding-top: 28px; }
+      .answer-row { flex-direction: column; }
+      .answer-card button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gift-float, .confetti, .final { animation: none; }
+      .gift-float { display: none; }
+    }
+  
+        .search-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; align-items: start; margin-bottom: 28px; }
+        .grid-wrap { padding: 16px; border: 1px solid rgba(140,199,245,.2); border-radius: 18px; background: rgba(10,36,71,.66); box-shadow: 0 20px 55px rgba(0,0,0,.24); backdrop-filter: blur(10px); }
+        .grid { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; touch-action: none; user-select: none; -webkit-user-select: none; }
+        .cell { display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; background: rgba(3,11,26,.45); color: var(--azul-200); font-size: clamp(.62rem, 2.3vw, .95rem); font-weight: 750; cursor: pointer; transition: background .15s ease, color .15s ease, transform .15s ease; }
+        .cell.selecting { background: var(--azul-500); color: #fff; transform: scale(1.06); }
+        .cell.found { background: rgba(126,226,184,.22); color: var(--exito); box-shadow: inset 0 0 0 1px rgba(126,226,184,.4); }
+        .grid.shake { animation: shake .35s ease; }
+        .word-list { padding: 18px; border: 1px solid rgba(140,199,245,.2); border-radius: 18px; background: rgba(10,36,71,.66); backdrop-filter: blur(10px); }
+        .word-list h2 { margin: 0 0 12px; color: var(--azul-200); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+        .word-list ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+        .word-list li { padding: 8px 11px; border: 1px solid rgba(140,199,245,.15); border-radius: 10px; background: rgba(3,11,26,.35); color: var(--texto-suave); font-size: .9rem; font-weight: 650; transition: all .25s ease; }
+        .word-list li.found { color: var(--exito); border-color: rgba(126,226,184,.35); background: rgba(126,226,184,.08); text-decoration: line-through; text-decoration-color: rgba(126,226,184,.7); }
+        .gift-note { margin: 12px 0 0; color: #84a9ca; font-size: .78rem; line-height: 1.5; }
+        @media (max-width: 720px) { .search-layout { grid-template-columns: 1fr; } .word-list ul { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+
+<body>
+    <div id="gifts" class="gifts" aria-hidden="true"></div>
+
+    <main class="page">
+        <div class="topbar">
+            <a class="back" href="puzzles.html">← Volver a los acertijos</a>
+            <span class="badge">Cifrados</span>
+        </div>
+
+        <header class="hero">
+            <p class="eyebrow">Mensaje 3</p>
+            <h1>Sopa de letras</h1>
+            <p>Hay quince palabras escondidas que hablan de nosotros. Encuéntralas todas.</p>
+        </header>
+
+        <div class="hint-box">
+            <strong>Pista:</strong> las palabras pueden estar en horizontal, vertical o diagonal.
+            Toca la primera letra y arrastra hasta la última. "Te Amo" va junto, sin espacio.
+        </div>
+
+        <section class="progress-box" aria-label="Progreso de los regalos">
+            <div class="progress-row">
+                <span class="progress-label">Palabras encontradas</span>
+                <span class="progress-count" id="words-count">0 / 15</span>
+            </div>
+            <div class="progress-row">
+                <span class="progress-label">Regalos de este cifrado</span>
+                <span class="progress-count" id="solved-count">0 / 5</span>
+            </div>
+            <div id="dots" class="dots" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+        </section>
+
+        <section class="search-layout">
+            <div class="grid-wrap">
+                <div id="grid" class="grid" aria-label="Sopa de letras"></div>
+            </div>
+            <aside class="word-list">
+                <h2>Palabras</h2>
+                <ul id="word-list"></ul>
+                <p class="gift-note">Ganas un regalo al encontrar 3, 6, 9, 12 y 15 palabras.</p>
+            </aside>
+        </section>
+
+        <section id="final" class="final" hidden aria-live="polite">
+            <h2>¡Sopa completada!</h2>
+            <p>Encontraste las quince palabras. Usa estas pistas para obtener tus regalos.</p>
+            <a class="btn" href="puzzles.html">Volver a los acertijos</a>
+        </section>
+    </main>
+
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+    <script>
+        const GRID = ["NGAEIEVMUSICABY", "APENNPNAYRBFHBR", "VSUHPELICULASER", "IYWCTRDLJQMLGDE", "DIOOHCEUJRCAMVP", "ASNNNUNZDNLUURZ", "DTPCIIRTIOJCNPD", "ORCIONVRDGHEDSJ", "TCAECEEDUIGOIOT", "AMCRHDANQMCYAVE", "QDITCENUATIKLPA", "LTSOFOIRUHFNPXM", "PBUSDTCBLRTESSO", "SXETIFROMSODZKT", "BTLNRENHSYTANLI"];
+        const PLACEMENTS = [{"label": "Puchurruminski", "word": "PUCHURRUMINSKI", "r": 1, "c": 1, "dr": 1, "dc": 1}, {"label": "Conciertos", "word": "CONCIERTOS", "r": 3, "c": 3, "dr": 1, "dc": 0}, {"label": "Chiquitin", "word": "CHIQUITIN", "r": 6, "c": 11, "dr": 1, "dc": -1}, {"label": "Peliculas", "word": "PELICULAS", "r": 2, "c": 4, "dr": 0, "dc": 1}, {"label": "Navidad", "word": "NAVIDAD", "r": 0, "c": 0, "dr": 1, "dc": 0}, {"label": "Octubre", "word": "OCTUBRE", "r": 8, "c": 11, "dr": 1, "dc": -1}, {"label": "Mundial", "word": "MUNDIAL", "r": 4, "c": 12, "dr": 1, "dc": 0}, {"label": "Regalo", "word": "REGALO", "r": 1, "c": 14, "dr": 1, "dc": -1}, {"label": "Musica", "word": "MUSICA", "r": 0, "c": 7, "dr": 0, "dc": 1}, {"label": "Te Amo", "word": "TEAMO", "r": 8, "c": 14, "dr": 1, "dc": 0}, {"label": "Junio", "word": "JUNIO", "r": 3, "c": 8, "dr": 1, "dc": -1}, {"label": "Ziggy", "word": "ZIGGY", "r": 5, "c": 7, "dr": 1, "dc": 1}, {"label": "Cocos", "word": "COCOS", "r": 10, "c": 4, "dr": 1, "dc": 1}, {"label": "Tonto", "word": "TONTO", "r": 3, "c": 4, "dr": 1, "dc": -1}, {"label": "Nena", "word": "NENA", "r": 7, "c": 5, "dr": 1, "dc": 1}];
+        const HITOS = [3, 6, 9, 12, 15];
+        const CLAVE_PALABRAS = "cifrado3Palabras";
+        const CLAVE_PROGRESO = "cifrado3Regalos";
+
+        const N = GRID.length;
+        const gridEl = document.getElementById("grid");
+        const listEl = document.getElementById("word-list");
+        const dots = [...document.querySelectorAll(".dot")];
+        const wordsCount = document.getElementById("words-count");
+        const giftsCount = document.getElementById("solved-count");
+        const final = document.getElementById("final");
+        const confettiLayer = document.getElementById("confetti-layer");
+
+        let encontradas = new Set(JSON.parse(localStorage.getItem(CLAVE_PALABRAS) || "[]"));
+        let inicio = null;
+        let seleccion = [];
+
+        const celdas = [];
+        for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
+                const el = document.createElement("div");
+                el.className = "cell";
+                el.dataset.r = r;
+                el.dataset.c = c;
+                el.textContent = GRID[r][c];
+                gridEl.appendChild(el);
+                celdas.push(el);
+            }
+        }
+
+        const celda = (r, c) => celdas[r * N + c];
+
+        PLACEMENTS.forEach((p) => {
+            const li = document.createElement("li");
+            li.dataset.word = p.word;
+            li.textContent = p.label;
+            listEl.appendChild(li);
+        });
+
+        function marcarPalabra(p) {
+            for (let i = 0; i < p.word.length; i++) {
+                celda(p.r + p.dr * i, p.c + p.dc * i).classList.add("found");
+            }
+            listEl.querySelector('[data-word="' + p.word + '"]').classList.add("found");
+        }
+
+        function actualizarProgreso() {
+            const total = encontradas.size;
+            const regalos = HITOS.filter((h) => total >= h).length;
+
+            wordsCount.textContent = total + " / " + PLACEMENTS.length;
+            giftsCount.textContent = regalos + " / 5";
+            dots.forEach((dot, i) => dot.classList.toggle("filled", i < regalos));
+
+            localStorage.setItem(CLAVE_PALABRAS, JSON.stringify([...encontradas]));
+            localStorage.setItem(CLAVE_PROGRESO, String(regalos));
+
+            if (total === PLACEMENTS.length) final.hidden = false;
+        }
+
+        function celdaDesdePunto(x, y) {
+            const el = document.elementFromPoint(x, y);
+            return el && el.classList.contains("cell") ? el : null;
+        }
+
+        function calcularLinea(a, b) {
+            const r1 = +a.dataset.r, c1 = +a.dataset.c;
+            const r2 = +b.dataset.r, c2 = +b.dataset.c;
+            const dr = r2 - r1, dc = c2 - c1;
+
+            if (!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) return [a];
+
+            const pasos = Math.max(Math.abs(dr), Math.abs(dc));
+            const sr = Math.sign(dr), sc = Math.sign(dc);
+            const linea = [];
+
+            for (let i = 0; i <= pasos; i++) linea.push(celda(r1 + sr * i, c1 + sc * i));
+            return linea;
+        }
+
+        function pintarSeleccion(linea) {
+            seleccion.forEach((el) => el.classList.remove("selecting"));
+            seleccion = linea;
+            seleccion.forEach((el) => el.classList.add("selecting"));
+        }
+
+        function lanzarConfetti() {
+            const colores = ["#8cc7f5", "#4da3e8", "#1f7ac9", "#b9ddfb", "#7ee2b8", "#ffffff"];
+
+            for (let i = 0; i < 35; i++) {
+                const pieza = document.createElement("span");
+                pieza.className = "confetti";
+                pieza.style.left = Math.random() * 100 + "%";
+                pieza.style.top = Math.random() * -20 + "%";
+                pieza.style.background = colores[Math.floor(Math.random() * colores.length)];
+                pieza.style.animationDelay = Math.random() * 0.35 + "s";
+                pieza.style.animationDuration = Math.random() * 1.5 + 1.7 + "s";
+                confettiLayer.appendChild(pieza);
+            }
+
+            setTimeout(() => { confettiLayer.innerHTML = ""; }, 3200);
+        }
+
+        function terminarSeleccion() {
+            if (!inicio) return;
+
+            const texto = seleccion.map((el) => el.textContent).join("");
+            const reves = [...texto].reverse().join("");
+
+            const coincidencia = PLACEMENTS.find(
+                (p) => !encontradas.has(p.word) && (p.word === texto || p.word === reves)
+            );
+
+            seleccion.forEach((el) => el.classList.remove("selecting"));
+
+            if (coincidencia) {
+                const hitosAntes = HITOS.filter((h) => encontradas.size >= h).length;
+                encontradas.add(coincidencia.word);
+                marcarPalabra(coincidencia);
+                actualizarProgreso();
+                lanzarConfetti();
+
+                if (encontradas.size === PLACEMENTS.length) {
+                    setTimeout(() => final.scrollIntoView({ behavior: "smooth", block: "center" }), 450);
+                }
+            } else if (seleccion.length > 1) {
+                gridEl.classList.remove("shake");
+                void gridEl.offsetWidth;
+                gridEl.classList.add("shake");
+                setTimeout(() => gridEl.classList.remove("shake"), 350);
+            }
+
+            inicio = null;
+            seleccion = [];
+        }
+
+        gridEl.addEventListener("pointerdown", (e) => {
+            const el = celdaDesdePunto(e.clientX, e.clientY);
+            if (!el) return;
+            e.preventDefault();
+            gridEl.setPointerCapture(e.pointerId);
+            inicio = el;
+            pintarSeleccion([el]);
+        });
+
+        gridEl.addEventListener("pointermove", (e) => {
+            if (!inicio) return;
+            const el = celdaDesdePunto(e.clientX, e.clientY);
+            if (el) pintarSeleccion(calcularLinea(inicio, el));
+        });
+
+        gridEl.addEventListener("pointerup", terminarSeleccion);
+        gridEl.addEventListener("pointercancel", terminarSeleccion);
+
+        function crearRegalos() {
+            const contenedor = document.getElementById("gifts");
+            const iconos = ["🎁", "🎀", "🎁", "✨"];
+
+            for (let i = 0; i < 16; i++) {
+                const regalo = document.createElement("span");
+                regalo.className = "gift-float";
+                regalo.textContent = iconos[Math.floor(Math.random() * iconos.length)];
+                regalo.style.left = Math.random() * 100 + "%";
+                regalo.style.fontSize = Math.random() * 16 + 18 + "px";
+                regalo.style.animationDelay = Math.random() * 14 + "s";
+                regalo.style.animationDuration = Math.random() * 10 + 14 + "s";
+                regalo.style.opacity = Math.random() * 0.18 + 0.14;
+                contenedor.appendChild(regalo);
+            }
+        }
+
+        PLACEMENTS.filter((p) => encontradas.has(p.word)).forEach(marcarPalabra);
+        crearRegalos();
+        actualizarProgreso();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puzzles</title>
+  <style>
+    :root {
+      --azul-950: #030b1a;
+      --azul-900: #06152e;
+      --azul-800: #0a2447;
+      --azul-700: #0f3a6b;
+      --azul-600: #155a9e;
+      --azul-500: #1f7ac9;
+      --azul-400: #4da3e8;
+      --azul-300: #8cc7f5;
+      --azul-200: #b9ddfb;
+      --texto: #eaf4ff;
+      --texto-suave: #a9c3df;
+      --exito: #7ee2b8;
+      --error: #ff9e9e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(31, 122, 201, .24), transparent 34%),
+        radial-gradient(circle at 88% 10%, rgba(77, 163, 232, .12), transparent 30%),
+        linear-gradient(160deg, var(--azul-700) 0%, var(--azul-800) 34%, var(--azul-900) 70%, var(--azul-950) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .gifts {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .gift-float {
+      position: absolute;
+      top: -12vh;
+      opacity: .3;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .3));
+      animation-name: caer-regalo;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform;
+    }
+
+    @keyframes caer-regalo {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(120vh) rotate(300deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(920px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 64px 0;
+    }
+
+    .header {
+      max-width: 760px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--azul-300);
+    }
+
+    .title {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    .description {
+      margin: 0 auto;
+      max-width: 620px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--texto-suave);
+    }
+
+    .progress {
+      padding: 26px;
+      margin-bottom: 36px;
+      background: rgba(10, 36, 71, .62);
+      border: 1px solid rgba(140, 199, 245, .18);
+      border-radius: 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .24);
+      backdrop-filter: blur(10px);
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .progress-title {
+      margin: 0;
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    .progress-text {
+      margin: 0;
+      font-size: .9rem;
+      color: var(--azul-200);
+    }
+
+    .progress-track {
+      height: 18px;
+      overflow: hidden;
+      background: rgba(3, 11, 26, .62);
+      border-radius: 999px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, .28);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--azul-500), var(--azul-300));
+      transition: width .5s ease;
+    }
+
+    .progress-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .progress-step {
+      padding-top: 8px;
+      font-size: .78rem;
+      text-align: center;
+      color: #7fa6c9;
+      border-top: 2px solid rgba(140, 199, 245, .16);
+      transition: color .25s ease, border-color .25s ease;
+    }
+
+    .progress-step.completed {
+      font-weight: 700;
+      color: var(--exito);
+      border-color: var(--exito);
+    }
+
+    .puzzles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .puzzle-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 150px;
+      padding: 22px;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      background: linear-gradient(150deg, rgba(15, 58, 107, .74), rgba(6, 21, 46, .88));
+      border: 1px solid rgba(140, 199, 245, .17);
+      border-radius: 20px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, .27);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .puzzle-link::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--azul-400), var(--azul-600));
+      opacity: .85;
+    }
+
+    .puzzle-link:hover {
+      transform: translateY(-4px);
+      border-color: rgba(140, 199, 245, .36);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, .34);
+    }
+
+    .puzzle-link:focus-visible {
+      outline: 3px solid rgba(77, 163, 232, .35);
+      outline-offset: 3px;
+    }
+
+    .gift-box {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      font-size: 1.8rem;
+      background: rgba(140, 199, 245, .1);
+      border: 1px solid rgba(140, 199, 245, .22);
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+      transition: transform .22s ease;
+    }
+
+    .puzzle-link:hover .gift-box {
+      transform: rotate(-5deg) scale(1.06);
+    }
+
+    .puzzle-copy {
+      display: grid;
+      flex: 1;
+      gap: 5px;
+    }
+
+    .puzzle-number {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--azul-300);
+    }
+
+    .puzzle-link strong {
+      font-size: 1.28rem;
+      line-height: 1.16;
+      letter-spacing: -.02em;
+    }
+
+    .puzzle-hint {
+      color: var(--texto-suave);
+      font-size: .82rem;
+      line-height: 1.4;
+    }
+
+    .gift-meter {
+      display: flex;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .gift-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(140, 199, 245, .18);
+      border: 1px solid rgba(140, 199, 245, .2);
+      transition: background .3s ease, box-shadow .3s ease;
+    }
+
+    .gift-dot.filled {
+      background: var(--azul-300);
+      border-color: var(--azul-300);
+      box-shadow: 0 0 8px rgba(140, 199, 245, .5);
+    }
+
+    .puzzle-arrow {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      color: var(--azul-300);
+      background: rgba(3, 11, 26, .45);
+      border: 1px solid rgba(140, 199, 245, .2);
+      border-radius: 50%;
+      font-size: 1rem;
+      transition: transform .22s ease, background .22s ease;
+    }
+
+    .puzzle-link:hover .puzzle-arrow {
+      transform: translateX(3px);
+      background: rgba(31, 122, 201, .38);
+    }
+
+    .puzzle-link.completed {
+      border-color: rgba(126, 226, 184, .4);
+      background: linear-gradient(150deg, rgba(10, 60, 57, .62), rgba(6, 21, 46, .9));
+    }
+
+    .puzzle-link.completed::before {
+      background: linear-gradient(180deg, var(--exito), #3f8f70);
+    }
+
+    .puzzle-link.completed .gift-box {
+      background: rgba(126, 226, 184, .1);
+      border-color: rgba(126, 226, 184, .3);
+    }
+
+    .completed-badge {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      padding: 4px 9px;
+      color: var(--exito);
+      background: rgba(126, 226, 184, .1);
+      border: 1px solid rgba(126, 226, 184, .22);
+      border-radius: 999px;
+      font-size: .66rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 40px 0; }
+
+      .progress-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .progress-steps {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 12px;
+      }
+
+      .puzzles { grid-template-columns: 1fr; }
+
+      .puzzle-link {
+        min-height: 132px;
+        padding: 18px;
+        gap: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gift-float { animation: none; display: none; }
+      .puzzle-link, .gift-box, .puzzle-arrow { transition: none; }
+    }
+    .puzzle-link.locked {
+      opacity: .5;
+      filter: saturate(.55);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .puzzle-link.locked::after {
+      content: "🔒 Bloqueado";
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      padding: 4px 9px;
+      color: #b9ddfb;
+      background: rgba(3, 11, 26, .55);
+      border: 1px solid rgba(140, 199, 245, .2);
+      border-radius: 999px;
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .puzzle-link:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 9px);
+    }
+
+    @media (max-width: 600px) {
+      .puzzle-link:last-child:nth-child(odd) {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="gifts" class="gifts" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="header">
+      <p class="eyebrow">Bienvenida a los puzzles</p>
+      <h1 class="title">Si tus regalos quieres obtener, mis mensajes debes resolver</h1>
+      <p class="description">
+        Tres cifrados, cinco regalos en cada uno. Resuelve cada parte para
+        reunir los quince regalos que te esperan.
+      </p>
+    </header>
+
+    <section class="progress" aria-label="Progreso de los regalos">
+      <div class="progress-header">
+        <h2 class="progress-title">Progreso de los regalos</h2>
+        <p id="progress-text" class="progress-text" aria-live="polite">
+          0 de 15 regalos obtenidos
+        </p>
+      </div>
+
+      <div
+        id="progress-tracker"
+        class="progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="15"
+        aria-valuenow="0"
+      >
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="progress-steps">
+        <div class="progress-step" data-step="1">Cifrado 1 · 0/5</div>
+        <div class="progress-step" data-step="2">Cifrado 2 · 0/5</div>
+        <div class="progress-step" data-step="3">Cifrado 3 · 0/5</div>
+      </div>
+    </section>
+
+    <section class="puzzles" aria-label="Lista de puzzles">
+      <a class="puzzle-link" href="cifrado1.html" data-step="1">
+        <span class="gift-box" aria-hidden="true">🎁</span>
+        <span class="puzzle-copy">
+          <span class="puzzle-number">Cifrado 01</span>
+          <strong>PH</strong>
+          <span class="puzzle-hint">PH</span>
+          <span class="gift-meter" aria-label="0 de 5 regalos">
+            <span class="gift-dot"></span><span class="gift-dot"></span><span class="gift-dot"></span><span class="gift-dot"></span><span class="gift-dot"></span>
+          </span>
+        </span>
+        <span class="puzzle-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="puzzle-link" href="cifrado2.html" data-step="2">
+        <span class="gift-box" aria-hidden="true">🎁</span>
+        <span class="puzzle-copy">
+          <span class="puzzle-number">Cifrado 02</span>
+          <strong>PH</strong>
+          <span class="puzzle-hint">PH</span>
+          <span class="gift-meter" aria-label="0 de 5 regalos">
+            <span class="gift-dot"></span><span class="gift-dot"></span><span class="gift-dot"></span><span class="gift-dot"></span><span class="gift-dot"></span>
+          </span>
+        </span>
+        <span class="puzzle-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="puzzle-link" href="cifrado3.html" data-step="3">
+        <span class="gift-box" aria-hidden="true">🎁</span>
+        <span class="puzzle-copy">
+          <span class="puzzle-number">Cifrado 03</span>
+          <strong>PH</strong>
+          <span class="puzzle-hint">PH</span>
+          <span class="gift-meter" aria-label="0 de 5 regalos">
+            <span class="gift-dot"></span><span class="gift-dot"></span><span class="gift-dot"></span><span class="gift-dot"></span><span class="gift-dot"></span>
+          </span>
+        </span>
+        <span class="puzzle-arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+  </div>
+
+  <script>
+    const TOTAL = 15;
+    const REGALOS_POR_CIFRADO = 5;
+
+    const progressText = document.getElementById("progress-text");
+    const progressFill = document.getElementById("progress-fill");
+    const progressTracker = document.getElementById("progress-tracker");
+    const steps = [...document.querySelectorAll(".progress-step")];
+    const cards = [...document.querySelectorAll(".puzzle-link")];
+
+    function obtenerRegalos(numero) {
+      const guardado = parseInt(localStorage.getItem("cifrado" + numero + "Regalos") || "0", 10);
+      return Math.min(REGALOS_POR_CIFRADO, Math.max(0, isNaN(guardado) ? 0 : guardado));
+    }
+
+    function estaCompleto(numero) {
+      return obtenerRegalos(numero) === REGALOS_POR_CIFRADO;
+    }
+
+    function actualizarProgreso() {
+      let totalObtenidos = 0;
+
+      steps.forEach((step, index) => {
+        const numero = index + 1;
+        const regalos = obtenerRegalos(numero);
+        totalObtenidos += regalos;
+
+        const completo = regalos === REGALOS_POR_CIFRADO;
+
+        step.textContent = "Cifrado " + numero + " · " + regalos + "/" + REGALOS_POR_CIFRADO;
+        step.classList.toggle("completed", completo);
+      });
+
+      cards.forEach((card) => {
+        const numero = Number(card.dataset.step);
+        const regalos = obtenerRegalos(numero);
+        const completo = regalos === REGALOS_POR_CIFRADO;
+        const bloqueado = !(numero === 1 || estaCompleto(numero - 1));
+
+        card.classList.toggle("locked", bloqueado);
+        card.setAttribute("aria-disabled", String(bloqueado));
+        card.tabIndex = bloqueado ? -1 : 0;
+        card.classList.toggle("completed", completo);
+        card.querySelector(".gift-meter").setAttribute(
+          "aria-label",
+          regalos + " de " + REGALOS_POR_CIFRADO + " regalos"
+        );
+
+        card.querySelectorAll(".gift-dot").forEach((dot, index) => {
+          dot.classList.toggle("filled", index < regalos);
+        });
+
+        const badgeExistente = card.querySelector(".completed-badge");
+
+        if (completo && !badgeExistente) {
+          const badge = document.createElement("span");
+          badge.className = "completed-badge";
+          badge.textContent = "Completo";
+          card.appendChild(badge);
+        } else if (!completo && badgeExistente) {
+          badgeExistente.remove();
+        }
+      });
+
+      progressFill.style.width = (totalObtenidos / TOTAL) * 100 + "%";
+      progressTracker.setAttribute("aria-valuenow", totalObtenidos);
+      progressText.textContent = totalObtenidos + " de " + TOTAL + " regalos obtenidos";
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener("click", (event) => {
+        if (card.classList.contains("locked")) event.preventDefault();
+      });
+    });
+
+    function crearRegalos() {
+      const contenedor = document.getElementById("gifts");
+      const iconos = ["🎁", "🎀", "🎁", "✨"];
+
+      for (let i = 0; i < 18; i++) {
+        const regalo = document.createElement("span");
+        regalo.className = "gift-float";
+        regalo.textContent = iconos[Math.floor(Math.random() * iconos.length)];
+        regalo.style.left = Math.random() * 100 + "%";
+        regalo.style.fontSize = Math.random() * 18 + 18 + "px";
+        regalo.style.animationDelay = Math.random() * 14 + "s";
+        regalo.style.animationDuration = Math.random() * 10 + 14 + "s";
+        regalo.style.opacity = Math.random() * .22 + .18;
+        contenedor.appendChild(regalo);
+      }
+    }
+
+    crearRegalos();
+    actualizarProgreso();
+  </script>
+</body>
+</html>
